@@ -269,6 +269,14 @@ description: "Tasks for the project vision, coverage, and research roadmap"
 - [x] T087 After training, run the fixed held-out action interventions and paired closed-loop conditions. Preserve all 960 intervention rows and 440 episode rows. Label privileged state access, native scoring spaces, and compute; all rows completed without errors.
 - [x] T088 Complete the feature report, align the README, curriculum, roadmap, reproduction matrix, and project records with the measured results, then run focused checks and Spec Kit analysis/convergence. The report records 24 passing unit tests, Ruff, package build, notebook and evidence checks, and a clean Spec Kit review; the full CPU comparison and paper-scale benchmarks remain unrun.
 
+## Phase 32: Scope counterfactual residual reuse
+
+**Goal**: Assess whether a small local JEPA experiment can test one-step same-disturbance counterfactual prediction.
+
+**Independent Test**: A bounded Spec Kit feature defines factual-only training data, held-out action branches sharing each source state and hidden disturbance, predictor/residual-reuse/oracle comparisons, action-support and coordinate checks, and contact or gain-scaled failure controls. Any result is labeled as a local analogue.
+
+- [ ] T089 Create a bounded Spec Kit feature for a one-step residual-reuse follow-up to Notebook 22, based on [Counterfactual World Models](https://arxiv.org/abs/2611.24778). Check whether MountainCar can produce paired action branches with the same hidden disturbance; if not, specify the smallest justified simulator extension. Require factual-only model fitting, matched held-out branches, factual-predictor/residual-reuse/simulator-oracle comparisons, action-support and state/readout checks, contact and gain-scaled disturbance controls, and no multi-step residual chaining.
+
 ## Dependencies and Execution Order
 
 - Setup and foundational tasks are complete.
@@ -296,6 +304,8 @@ T076 adds Notebook 09's fresh checkpoint-path evidence to the protocol inventory
 T079 records a source-pinned LeWAM RoboTwin 2.0 preflight only. WSL GPU simulation/rendering is unsupported by RoboTwin, the CUDA toolkit and Vulkan tools are absent, and the code terms are unresolved. No assets or code were transferred; the fixed-case evaluation remains not run.
 T080 adds a research watch item only. It does not implement a safety shield, evaluate a JEPA, or reproduce the cited simulation results.
 T081 and T082 specify Notebook 22, implement the protocol-hash-matched pilot gate, and record the earlier SIGReg and VICReg-style collapse findings. A gradient replay found exact-collapse zero gradient but no confirmed fix. Five earlier model/data pairs remain excluded pre-gate diagnostics. T083 updates the Spec Kit design from VISReg equations; no paper code or weights are reused. T084–T085 add and run one validation-only VISReg-style temporal-prediction pilot, which passes the fixed spread screen. T086–T087 complete the replacement five-seed model fits, held-out interventions, and paired planner evaluation. The local results remain exploratory and do not reproduce any paper. T088 aligns the report, project docs, evidence, and Spec Kit analysis/convergence.
+
+T089 scopes a separate one-step counterfactual follow-up. Its matched hidden-disturbance protocol and failure controls must be specified before implementation or claims.
 
 ### Parallel opportunities
 

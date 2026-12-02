@@ -1,6 +1,7 @@
 # Remaining Work Before Convergence
 
 **Reviewed**: 2026-10-15
+**Post-snapshot addition**: Counterfactual World Models follow-up reviewed and added 2026-12-01.
 **Status**: Documentation baseline is in place. The full project vision remains open.
 
 ## Present in the repository

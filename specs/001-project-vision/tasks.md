@@ -275,7 +275,16 @@ description: "Tasks for the project vision, coverage, and research roadmap"
 
 **Independent Test**: A bounded Spec Kit feature defines factual-only training data, held-out action branches sharing each source state and hidden disturbance, predictor/residual-reuse/oracle comparisons, action-support and coordinate checks, and contact or gain-scaled failure controls. Any result is labeled as a local analogue.
 
-- [ ] T089 Create a bounded Spec Kit feature for a one-step residual-reuse follow-up to Notebook 22, based on [Counterfactual World Models](https://arxiv.org/abs/2611.24778). Check whether MountainCar can produce paired action branches with the same hidden disturbance; if not, specify the smallest justified simulator extension. Require factual-only model fitting, matched held-out branches, factual-predictor/residual-reuse/simulator-oracle comparisons, action-support and state/readout checks, contact and gain-scaled disturbance controls, and no multi-step residual chaining.
+- [x] T089 Create the bounded Spec Kit feature in [feature 029](../029-counterfactual-residual-reuse/spec.md). Research confirms the existing MountainCar path has no per-transition hidden disturbance, so the feature specifies an explicit replayable additive disturbance tape, held-out matched branches, factual-only fitting, predictor/residual-reuse/no-outcome oracle comparisons, state-to-raster-to-embedding-to-predictor diagnostics, physical readout/action-support checks, gain/contact controls, and no multi-step chaining.
+
+## Phase 33: Implement and evaluate one-step residual reuse
+
+**Goal**: Determine whether residual reuse improves held-out alternative-action prediction under an explicit shared disturbance in the local visual JEPA task.
+
+- [ ] T090 Implement and qualify the minimal deterministic MountainCar disturbance-tape wrapper. Verify full source-state and tape identity across branches; keep additive, gain-scaled, and contact/clipping conditions distinct.
+- [ ] T091 Generate disjoint factual data and fit five factual-only compact JEPA runs, preserving every run including collapse or failure.
+- [ ] T092 Evaluate the factual predictor, one-step residual reuse, and no-outcome simulator conditional-mean oracle on the held-out matched event set. Trace physical-state, raster, target-embedding, and predictor response; report support and separate event/training-seed variation.
+- [ ] T093 Write the local report, align project documentation, and complete Spec Kit analysis/convergence. Keep the result labeled as a one-step local analogue, whether positive, negative, or inconclusive.
 
 ## Dependencies and Execution Order
 
@@ -305,7 +314,7 @@ T079 records a source-pinned LeWAM RoboTwin 2.0 preflight only. WSL GPU simulati
 T080 adds a research watch item only. It does not implement a safety shield, evaluate a JEPA, or reproduce the cited simulation results.
 T081 and T082 specify Notebook 22, implement the protocol-hash-matched pilot gate, and record the earlier SIGReg and VICReg-style collapse findings. A gradient replay found exact-collapse zero gradient but no confirmed fix. Five earlier model/data pairs remain excluded pre-gate diagnostics. T083 updates the Spec Kit design from VISReg equations; no paper code or weights are reused. T084–T085 add and run one validation-only VISReg-style temporal-prediction pilot, which passes the fixed spread screen. T086–T087 complete the replacement five-seed model fits, held-out interventions, and paired planner evaluation. The local results remain exploratory and do not reproduce any paper. T088 aligns the report, project docs, evidence, and Spec Kit analysis/convergence.
 
-T089 scopes a separate one-step counterfactual follow-up. Its matched hidden-disturbance protocol and failure controls must be specified before implementation or claims.
+T089 specifies feature 029. T090 must qualify explicit paired branches before any predictor is fit or any counterfactual claim is made. T091 fits only on factual data; T092 evaluates held-out branch outcomes. T093 records the result and runs Spec Kit analysis/convergence; no multi-step planning claim is in scope.
 
 ### Parallel opportunities
 

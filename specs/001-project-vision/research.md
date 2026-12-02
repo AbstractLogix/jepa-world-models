@@ -40,6 +40,21 @@ This is a focused research snapshot for lesson planning. It is not a leaderboard
 
 The paper reports a 79.2% LIBERO-Plus average. The author README supplies a released-checkpoint command for the spatial suite, all categories, and one trial per task. The pinned classification contains 2,402 spatial variants. The released 40,000-step, batch-256 recipe differs from the paper's 60,000-step, batch-128 training, so the target is a checkpoint re-evaluation rather than a training reproduction. Feature 021's one-action smoke is complete: one task rendered, ten no-op warm-up steps ran, one policy action ran, and the task returned 0/1. This is pipeline evidence only. Keep the full suite pending because a first-task estimate suggests a long run. See the [diagnostic report](../../docs/reproductions/jepa-wam-libero-plus.md). Keep V-JEPA Policy and other JEPA-WAM-named papers separate.
 
+
+## Research update: counterfactual residual reuse
+
+**Reviewed**: 2026-12-01
+
+[Counterfactual World Models](https://arxiv.org/abs/2611.24778) derives a one-step residual-reuse estimate under a physical assumption: action and disturbance enter through separate channels, with small interaction over a short step. It also establishes that factual outcome marginals alone do not identify which alternative outcome belongs to a particular event. The paper reports failure modes at contact discontinuities, folded coordinates, and gain-scaled disturbances. These are paper claims; they do not establish that Notebook 22's compact predictor meets the assumptions.
+
+[Counterfactual Action Evaluation](https://arxiv.org/abs/2610.02860) adds a useful evaluation decomposition: simulator-state effect, raster visibility, target-embedding response, and predictor response. Its deformable-physics results include action effects that disappear during rasterization and visible effects that the predictor underuses. The numerical findings are specific to its testbed, but the measurement sequence directly addresses ambiguity in our planned local experiment.
+
+[FIRM-WM](https://arxiv.org/abs/2609.22816) collects common-reset intervention branches for direct alternative-action supervision. The authors explicitly qualify that restoring interface-exposed variables does not prove identity of the full simulator state or solver memory. This supports recording and checking full source state and exogenous random inputs; it is not residual-reuse evidence because those branches supervise the alternatives directly.
+
+[PhyLatent](https://arxiv.org/abs/2608.05720) targets representation failures with physical grounding, future alignment, and branch separation. Its action-separation term uses action difference as a proxy and does not identify outcome-equivalent action pairs. It is a separate training method, not a baseline to mix into the residual-reuse test.
+
+**Project decision**: Notebook 22's MountainCar helper is deterministic after state and action; its current random seeds do not provide a hidden per-step disturbance shared across action branches. Feature 029 therefore specifies an explicit, action-independent disturbance tape, factual-only training, and exact held-out branch replay. It scores in physical position/velocity coordinates, excludes raw-pixel residual addition, and reports additive interior events separately from gain-scaled and contact/clipping controls. The feature remains a local one-step analogue; no counterfactual result has been measured.
+
 ## Alternatives considered
 
 - **Call the current notebooks paper reproductions**: Rejected. The source shows toy data, CartPole, synthetic language targets, and reduced loss implementations.

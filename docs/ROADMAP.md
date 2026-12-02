@@ -2,6 +2,8 @@
 
 **Research snapshot**: 2026-10-15
 
+**Post-snapshot addition**: Counterfactual World Models entry reviewed and added 2026-12-01.
+
 **Scope**: Educational tutorials on JEPA representations, video prediction, actions, and planning. This is a curated research map, not a claim that one method is best on every task.
 
 ## Research themes

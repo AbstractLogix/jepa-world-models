@@ -282,8 +282,9 @@ description: "Tasks for the project vision, coverage, and research roadmap"
 **Goal**: Determine whether residual reuse improves held-out alternative-action prediction under an explicit shared disturbance in the local visual JEPA task.
 
 - [ ] T090 Implement and qualify the minimal deterministic MountainCar disturbance-tape wrapper. Verify full source-state and tape identity across branches; keep additive, gain-scaled, and contact/clipping conditions distinct.
-- [ ] T091 Fit five factual-only compact JEPA runs and evaluate the predeclared held-out matched events. Compare the factual predictor, one-step residual reuse, and simulator conditional-mean oracle; preserve event, training-seed, observation-path, and failure records.
-- [ ] T092 Write the local evidence report and align the roadmap, reproduction matrix, curriculum coverage, project alignment, and remaining-work records. Keep the outcome labeled as a one-step local analogue, whether positive, negative, or inconclusive.
+- [ ] T091 Generate disjoint factual data and fit five factual-only compact JEPA runs, preserving every run including collapse or failure.
+- [ ] T092 Evaluate the factual predictor, one-step residual reuse, and no-outcome simulator conditional-mean oracle on the held-out matched event set. Trace physical-state, raster, target-embedding, and predictor response; report support and separate event/training-seed variation.
+- [ ] T093 Write the local report, align project documentation, and complete Spec Kit analysis/convergence. Keep the result labeled as a one-step local analogue, whether positive, negative, or inconclusive.
 
 ## Dependencies and Execution Order
 
@@ -313,7 +314,7 @@ T079 records a source-pinned LeWAM RoboTwin 2.0 preflight only. WSL GPU simulati
 T080 adds a research watch item only. It does not implement a safety shield, evaluate a JEPA, or reproduce the cited simulation results.
 T081 and T082 specify Notebook 22, implement the protocol-hash-matched pilot gate, and record the earlier SIGReg and VICReg-style collapse findings. A gradient replay found exact-collapse zero gradient but no confirmed fix. Five earlier model/data pairs remain excluded pre-gate diagnostics. T083 updates the Spec Kit design from VISReg equations; no paper code or weights are reused. T084–T085 add and run one validation-only VISReg-style temporal-prediction pilot, which passes the fixed spread screen. T086–T087 complete the replacement five-seed model fits, held-out interventions, and paired planner evaluation. The local results remain exploratory and do not reproduce any paper. T088 aligns the report, project docs, evidence, and Spec Kit analysis/convergence.
 
-T089 specifies feature 029. T090 must qualify explicit paired branches before any predictor is fit or any counterfactual claim is made. T091 depends on that gate and evaluates only held-out branch outcomes. T092 records the result and runs Spec Kit analysis/convergence; no multi-step planning claim is in scope.
+T089 specifies feature 029. T090 must qualify explicit paired branches before any predictor is fit or any counterfactual claim is made. T091 fits only on factual data; T092 evaluates held-out branch outcomes. T093 records the result and runs Spec Kit analysis/convergence; no multi-step planning claim is in scope.
 
 ### Parallel opportunities
 

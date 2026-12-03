@@ -14,7 +14,7 @@
 2. **Shared informative kernel**: use the same W for both modalities, with positive decreasing centered eigenvalues and a positive gap between the second and third eigenvalues. Construct W as the uniform kernel plus a centered spectral perturbation whose eigenvalue sum is less than one, preserving nonnegative entries.
 3. **Kernel mismatch**: preserve the uniform state marginal and perturb one modality's valid kernel toward a second valid kernel with a different top-k eigenspace. Record the perturbation fraction and both eigengaps.
 
-The exact matrix values, basis convention, tolerances, and deterministic seed must be frozen before implementation. If a proposed matrix has negative transition entries or a nonpositive gap where a gap is required, reject that condition and record the reason.
+Use the normalized 64-state Walsh-Hadamard basis and remove its constant column to obtain U with 63 centered orthonormal columns. In the shared condition assign lambda_j = 1/(20j), j = 1,...,63, and set W = 11ᵀ/64 + U diag(lambda) Uᵀ. The eigenvalue sum is below one, so every entry is positive because each Walsh basis product has magnitude 1/64. The rank-two gap is lambda_2 - lambda_3. For the second valid kernel, cyclically reassign the same spectrum so its two largest centered eigenvalues belong to columns 3 and 4 instead of columns 1 and 2. Sweep the mismatch mixture alpha over {0, 0.1, ..., 1.0}. Reject any matrix that fails symmetry, row-sum, nonnegativity, marginal, or declared-gap checks. Freeze numerical tolerances and the deterministic seed before implementation.
 
 ## Solution record
 
@@ -34,8 +34,8 @@ The same-state condition must retain at least two distinct exact global minimize
 - **Primary**: normalized projector distance, ||P_A - P_B||_F / sqrt(2k), in [0, 1].
 - **Secondary frame metric**: orthogonal Procrustes residual over the paired finite states.
 - **Secondary global geometry**: linear CKA of centered Gram matrices.
-- **Secondary local geometry**: mutual k-nearest-neighbor overlap on nested evaluation subsets, with k divided by subset size fixed at 1/8.
-- **Chance baseline**: deterministic permutations of state correspondence that preserve each modality's marginal embedding distribution; recompute each metric under the same sample-size and preprocessing settings.
+- **Secondary local geometry**: mutual k-nearest-neighbor overlap on nested evaluation subsets, with k divided by subset size fixed at 1/8 on nested subsets of size 16, 32, and 64. Use a fixed deterministic state order and break distance ties by state ID.
+- **Chance baseline**: 10,000 deterministic permutations of state correspondence, with a fixed seed, that preserve each modality's marginal embedding distribution; recompute each metric under the same sample-size and preprocessing settings.
 
 Report exact population values separately from finite-subset metrics. A chance baseline is metric-specific; do not compare raw values across different metrics as if they shared one scale.
 

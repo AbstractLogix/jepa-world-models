@@ -40,7 +40,7 @@ Review the primary PRH and JEPA identifiability literature, record the assumptio
 ## Design Decisions
 
 1. **Keep theorem and critique in the same assumption ledger.** The theorem is conditional; the critique analyzes a particular hard-whitening population objective and its same-state limit. This avoids turning either source into a blanket verdict about PRH.
-2. **Make the first experiment exact and finite.** Use a 64-state uniform world and rank two. Solve the population spectral objective directly; this can test identifiability without CUDA, data downloads, or stochastic training.
+2. **Make the first experiment exact and finite.** Use a 64-state uniform world and rank two. Construct shared kernels from the normalized Walsh-Hadamard basis with eigenvalues lambda_j = 1/(20j), j = 1,...,63; cyclically reassign the spectrum for a same-marginal mismatch condition. Solve the population spectral objective directly; this can test identifiability without CUDA, data downloads, or stochastic training.
 3. **Treat subspace and frame alignment separately.** The primary outcome compares projectors, which quotient out rotations inside the selected subspace. Procrustes, CKA, and mKNN remain secondary because they measure different relations.
 4. **Preserve a chance baseline per metric.** Randomly permute state correspondence while preserving each modality's marginal representation and recompute each declared statistic.
 5. **Do not include lossy observation channels in the primary test.** They violate the theorem's injective-rendering premise and require a separate observation-operator design. Record them as a later extension rather than mixing them into the first control.

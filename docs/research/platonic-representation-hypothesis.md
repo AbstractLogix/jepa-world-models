@@ -38,9 +38,9 @@ Feature [030](../../specs/030-platonic-identifiability/spec.md) defines an exact
 3. Compare two modalities with the same nontrivial positive kernel and a positive eigengap at rank two. Compare their projectors, not raw eigenvector coordinates.
 4. Perturb one modality's valid kernel while preserving the uniform state marginal. Record the perturbation and both eigengaps.
 5. Use normalized rank-two projector distance as the primary measure; report orthogonal Procrustes residual, centered Gram CKA, and mKNN at fixed k/m as secondary measures.
-6. For each statistic, compare with state-correspondence permutations that preserve each modality's marginal embedding distribution.
+6. For each statistic, compare with 10,000 deterministic state-correspondence permutations that preserve each modality's marginal embedding distribution.
 
-The exact kernel values, basis convention, tolerances, and deterministic seed must be frozen before implementation. A zero or numerically unresolved eigengap is reported as non-identifiability for that condition. The first study excludes lossy observation channels because those need a separate observation-level operator design.
+Use the normalized 64-state Walsh-Hadamard basis with its constant column removed. Assign lambda_j = 1/(20j), j = 1,...,63, to form W = 11ᵀ/64 + U diag(lambda) Uᵀ; the eigenvalue sum below one makes every entry positive. A second kernel uses the same spectrum cyclically reassigned so its top rank-two subspace is different. Sweep convex mixtures at alpha = 0, 0.1, ..., 1.0. Freeze tolerances and permutation seed before implementation. A zero or numerically unresolved eigengap is reported as non-identifiability for that condition. The first study excludes lossy observation channels because those need a separate observation-level operator design.
 
 ## What this work does not establish
 

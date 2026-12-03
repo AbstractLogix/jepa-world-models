@@ -55,6 +55,10 @@ The paper reports a 79.2% LIBERO-Plus average. The author README supplies a rele
 
 **Project decision**: Notebook 22's MountainCar helper is deterministic after state and action; its current random seeds do not provide a hidden per-step disturbance shared across action branches. Feature 029 therefore specifies an explicit, action-independent disturbance tape, factual-only training, and exact held-out branch replay. It scores in physical position/velocity coordinates, excludes raw-pixel residual addition, and reports additive interior events separately from gain-scaled and contact/clipping controls. The feature remains a local one-step analogue; no counterfactual result has been measured.
 
+## PRH and JEPA identifiability review
+
+The 2026-12-03 review distinguishes the 2024 PRH position from the conditional JEPA population theorem, the same-state hard-whitening critique, and newer work on alignment-criterion strength and objective-dependent similarity. The theorem's assumptions include a finite world, injective renderings, matched positive-pair structure, and a uniqueness condition supported by an eigengap; the critique is scoped to one objective and the same-state limit. Feature 030 specifies an exact finite-state CPU follow-up but reports no local result. The neural training issue in PR #7 remains separate. See the [research synthesis](../../docs/research/platonic-representation-hypothesis.md), [feature specification](../030-platonic-identifiability/spec.md), and [roadmap](../../docs/ROADMAP.md).
+
 ## Alternatives considered
 
 - **Call the current notebooks paper reproductions**: Rejected. The source shows toy data, CartPole, synthetic language targets, and reduced loss implementations.

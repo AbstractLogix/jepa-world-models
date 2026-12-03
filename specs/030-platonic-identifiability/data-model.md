@@ -27,7 +27,7 @@ For each condition and modality, record:
 - exact optimum or minimized objective value;
 - numerical tolerance and solver/version metadata.
 
-The same-state condition must retain at least two distinct exact global minimizers. The shared-kernel condition must compare projectors rather than arbitrary eigenvector frames.
+For the same-state condition, use two disjoint pairs of centered Walsh columns as rank-two minimizers; they are exact global minimizers with normalized projector distance 1. For the shared-kernel condition, the two modalities must recover the same rank-two projector, with distance zero up to the frozen numerical tolerance. The mismatch sweep reports distances and gaps without assuming monotonicity across eigenspace crossings.
 
 ## Metric record
 
@@ -35,7 +35,7 @@ The same-state condition must retain at least two distinct exact global minimize
 - **Secondary frame metric**: orthogonal Procrustes residual over the paired finite states.
 - **Secondary global geometry**: linear CKA of centered Gram matrices.
 - **Secondary local geometry**: mutual k-nearest-neighbor overlap on nested evaluation subsets, with k divided by subset size fixed at 1/8 on nested subsets of size 16, 32, and 64. Use a fixed deterministic state order and break distance ties by state ID.
-- **Chance baseline**: 10,000 deterministic permutations of state correspondence, with a fixed seed, that preserve each modality's marginal embedding distribution; recompute each metric under the same sample-size and preprocessing settings.
+- **Chance baseline**: 10,000 deterministic permutations of state correspondence using seed 20261203, that preserve each modality's marginal embedding distribution; recompute each metric under the same sample-size and preprocessing settings.
 
 Report exact population values separately from finite-subset metrics. A chance baseline is metric-specific; do not compare raw values across different metrics as if they shared one scale.
 

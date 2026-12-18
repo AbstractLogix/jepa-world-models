@@ -2,13 +2,14 @@
 
 **Research snapshot**: 2026-10-15
 
-**Post-snapshot addition**: Counterfactual World Models and related intervention-evaluation research reviewed; feature 029 scoped 2026-12-01.
+**Post-snapshot additions**: Counterfactual World Models and related intervention-evaluation research reviewed; feature 029 scoped 2026-12-01. PRH and JEPA identifiability research reviewed; feature 030 scoped 2026-12-03.
 
 **Scope**: Educational tutorials on JEPA representations, video prediction, actions, and planning. This is a curated research map, not a claim that one method is best on every task.
 
 ## Research themes
 
 - **Representation objectives**: LeJEPA studies isotropic Gaussian embeddings and SIGReg; Rectified LpJEPA adds distribution matching for sparse, non-negative representations.
+- **Platonic representation and identifiability**: The original PRH is a position hypothesis, while a 2026 JEPA theorem is conditional on shared positive-pair structure and unique population minimizers; a 2026 preprint critique argues that same-state pairs can remove the eigengap under one hard-whitening objective. Recent work also shows that alignment conclusions depend on the chosen relation, metric calibration, and evaluation scale. Feature 030 records the assumptions and scopes an exact finite-state CPU control; no local PRH experiment has been run.
 - **Object-centric features**: the current v2 of object-centric LeJEPA uses human ground-truth COCO instance masks in its main experiment; SAM masks and superpixels are separate ablations. Its semantic object alignment uses SIGReg, with a second instance-separation loss and copy-paste augmentation.
 - **Video features**: V-JEPA 2 learns video representations and adds an action-conditioned model for planning. V-JEPA 2.1 focuses on dense and temporally consistent features.
 - **Language**: VL-JEPA predicts text embeddings and uses a decoder when text output is needed.

@@ -286,6 +286,25 @@ description: "Tasks for the project vision, coverage, and research roadmap"
 - [ ] T092 Evaluate the factual predictor, one-step residual reuse, and no-outcome simulator conditional-mean oracle on the held-out matched event set. Trace physical-state, raster, target-embedding, and predictor response; report support and separate event/training-seed variation.
 - [ ] T093 Write the local report, align project documentation, and complete Spec Kit analysis/convergence. Keep the result labeled as a one-step local analogue, whether positive, negative, or inconclusive.
 
+## Phase 34: Review JEPA identifiability assumptions for PRH
+
+**Goal**: Distinguish the PRH position, conditional JEPA theorem, same-state critique, and metric-dependent evidence, then define a bounded local research design.
+
+**Independent Test**: Five primary sources are linked and classified; the assumption ledger separates population conditions from finite neural training; the experiment design names its pair kernels, metrics, nulls, and claim limits.
+
+- [X] T094 Review the primary PRH, JEPA theorem, same-state critique, alignment-criteria, and objective/data sources; add a dated claim and assumption ledger in feature 030 and docs/research/platonic-representation-hypothesis.md.
+- [X] T095 Specify the 64-state rank-two same-state, shared-kernel-with-gap, and controlled-mismatch design; name the primary projector metric, secondary geometry metrics, permutation null, and stopping rules.
+- [X] T096 Align the roadmap, research review, index, project tasks, alignment review, and remaining-work inventory; complete scoped Spec Kit analysis and convergence.
+
+## Phase 35: Run the finite-world JEPA identifiability control
+
+**Goal**: Measure the exact population-objective boundary from feature 030 without claiming that it reproduces neural JEPA training.
+
+**Independent Test**: The identity-kernel condition retains multiple exact minimizers, the shared-kernel condition recovers the unique rank-two subspace within tolerance, and all declared metrics include permutation baselines.
+
+- [ ] T097 Implement and validate the CPU finite-world experiment from feature 030, retaining matrices, eigenvalues, eigengaps, projectors, and deterministic run metadata.
+- [ ] T098 Report the primary and secondary alignment metrics, chance baselines, mismatch sweep, failures, and limits; update the roadmap only after the retained evidence passes the project evaluation protocol.
+
 ## Dependencies and Execution Order
 
 - Setup and foundational tasks are complete.

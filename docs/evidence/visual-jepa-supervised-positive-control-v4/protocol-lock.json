@@ -1,0 +1,32 @@
+{
+  "files": {
+    "docs/evidence/visual-jepa-supervised-positive-control-v3/protocol-lock.json": "b9ccfa232cd6b3479e52f325d0845ece24259f9f0bfb36f752f2f5c9dd5e140a",
+    "docs/reproductions/protocols/visual-jepa-supervised-positive-control-v3.md": "178c4a943aceaed8c2635889d7422917e4924290d959ce9979b576ee3d5c9ae1",
+    "docs/reproductions/protocols/visual-jepa-supervised-positive-control-v4.md": "dae51cee7eb3437f4292229c387133ded0f3572af9b561077daccf47846b8f1f",
+    "pyproject.toml": "a6b688ca961e58553cc390762decef3ba26f671ab25b303289a6b481e851fdc8",
+    "requirements-torch.txt": "bfb960ffc620200347c85ae09ee896f99b8ea4c121b069b82dea9bdb6ffac664",
+    "scripts/run_visual_jepa_supervised_positive_control_v3.py": "8c582d8f7e757d9bd16faca665352489ce3b6617cecd626404df0545f980520f",
+    "scripts/run_visual_jepa_supervised_positive_control_v4.py": "34c28a3621a35c8f1ad728210a5f8b0aa8184cea31bf4ab5aa9cee4fb87ec879",
+    "scripts/validate_visual_jepa_supervised_positive_control_v4.py": "99de8ec35c95fb9bccbf1a30413fc7bf3d64cb5e0be93b6254094cc54c19a23b",
+    "specs/032-deterministic-visual-amendment-v4/converge.md": "e172c65e97cc9945cecb2103352a33dc2f785ef7a71c3282846dedc32211538e",
+    "specs/032-deterministic-visual-amendment-v4/plan.md": "038ed63a64cf01c551d1fcd80cd624dd7a29f64eee8c7a2201db224865c3da77",
+    "specs/032-deterministic-visual-amendment-v4/spec.md": "b9de27c3841c48f237ec57aa3adeab812cc4854fb711adc20d13047939887b93",
+    "src/jepa_tutorial/__init__.py": "421183a37ce81151072da535340bda3fc1138fea28ef9afc4bb4b69cfab5aaed",
+    "src/jepa_tutorial/action_conditioned_visual.py": "83013d28763c5df1079e50ed3a41d953103003d42047f618e95c06a82afa9d2c",
+    "src/jepa_tutorial/action_fidelity_v2.py": "dc74909b1b5054ad831daf1c2a326bb26e70bb722efe3857e7e4d79e56f5ee02",
+    "src/jepa_tutorial/decision_study.py": "fd5af8ddd03cfdbf0c06eb94103fa308e01c987f01cbb52096c8e1fc0ca52b99",
+    "src/jepa_tutorial/deterministic_visual_v4.py": "765bdc6eb97ef2766dbd95b21f5731cdced9ef6bd43d595a2813642bd41399e7",
+    "src/jepa_tutorial/eval_utils.py": "437a82442b8406bab9ea9b7c03aa12fae417ceccf4de976f17fd96623b10d08f",
+    "src/jepa_tutorial/lejepa_loss.py": "ed8bd0fd84a869787b5d932994d116fe582396fa4217ba6af7b443459996f0da",
+    "src/jepa_tutorial/rdmreg.py": "a016db48b6b39ece58252e34045ca283b028ea5bdf1e55060906c4623e4d1ea5",
+    "src/jepa_tutorial/sigreg.py": "83d6b0801a6f2d08ffa97957f1d667335f6ae20f8057c6509729ec2f6d9cf225",
+    "src/jepa_tutorial/supervised_visual_v3.py": "5782ebee37dd20b6e43b172ce475e4fd2a2d0c3d12a36966205947fe4301dab6",
+    "src/jepa_tutorial/value_shaping.py": "bf9ac72819a10b369e03e38b680d03a78b4d8d165557f0c48e875d8c8eb09f00",
+    "src/jepa_tutorial/visual_mountaincar.py": "b3456c04e2413700957a30772922f5e9121005a6a2c9a380f64d1e2652bea652",
+    "tests/test_deterministic_visual_v4.py": "3cac6a4a40178070a58d8734b57d352d7c8f6b766433e306b17844412d6c3de1",
+    "uv.lock": "cd830951d95bbf7742c063bd0afd6b82e251651aabfa72253e635e88daa72535"
+  },
+  "locked_at_utc": "2026-12-21T16:09:17.886854+00:00",
+  "protocol_sha256": "dae51cee7eb3437f4292229c387133ded0f3572af9b561077daccf47846b8f1f",
+  "protocol_version": "visual-jepa-supervised-positive-control-v4"
+}

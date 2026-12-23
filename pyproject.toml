@@ -6,7 +6,7 @@ authors = [
 ]
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.10,<3.14"
+requires-python = ">=3.11,<3.14"
 
 dependencies = [
     # ── Core scientific stack ──────────────────────────────────────────────
@@ -15,8 +15,11 @@ dependencies = [
     "matplotlib>=3.9,<4",
     "scikit-learn>=1.5,<2",
     "tqdm>=4.66,<5",
-    "Pillow>=10.0,<13",
+    "Pillow>=13.0.0,<14",
     "PyYAML>=6.0,<7",
+    # Maintain patched floors for transitive TLS trust and cache locking.
+    "certifi>=2026.10.19",
+    "filelock>=4.2.1",
 
     # ── Notebook environment ───────────────────────────────────────────────
     "ipykernel>=6.29,<8",
@@ -73,7 +76,7 @@ include = ["jepa_tutorial*"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py311"
 
 [tool.ruff.lint]
 select = [
@@ -87,5 +90,5 @@ ignore = [
 ]
 
 [tool.mypy]
-python_version = "3.10"
+python_version = "3.11"
 ignore_missing_imports = true

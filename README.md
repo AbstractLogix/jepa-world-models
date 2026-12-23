@@ -34,7 +34,7 @@ In Notebook 14's MountainCar study, learned-model MPC reached the goal on 0 of 2
 
 ## Install and run
 
-Requires Python 3.10–3.13 and [uv](https://docs.astral.sh/uv/).
+Requires Python 3.11–3.13 and [uv](https://docs.astral.sh/uv/). Use an interpreter in that range; Python 3.10 reached end of life and cannot install patched Pillow 13. Historical experiment environments are not changed by this maintenance update.
 
 ```bash
 uv sync --locked

@@ -6,7 +6,7 @@ authors = [
 ]
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.11,<3.14"
+requires-python = ">=3.11.5,<3.15"
 
 dependencies = [
     # ── Core scientific stack ──────────────────────────────────────────────
@@ -20,6 +20,9 @@ dependencies = [
     # Maintain patched floors for transitive TLS trust and cache locking.
     "certifi>=2026.10.19",
     "filelock>=4.2.1",
+    "soupsieve>=4.0.0,<5",
+    "tornado>=6.6.1,<7",
+    "setuptools>=84.1.0; python_version >= '3.12'",
 
     # ── Notebook environment ───────────────────────────────────────────────
     "ipykernel>=6.29,<8",
@@ -40,7 +43,7 @@ dependencies = [
 vjepa21 = ["einops>=0.8,<1", "opencv-python-headless>=4.10,<5"]
 
 # VL-JEPA-inspired notebook 11 uses real text embeddings; PyTorch is in the base lock.
-vljepa = ["transformers>=5,<6", "safetensors>=0.4,<1"]
+vljepa = ["transformers>=5.25.0,<6", "safetensors>=0.4,<1"]
 
 # Physical planning labs (07/08) – requires cmake/bazel + MUJOCO_PATH set.
 # Install with:  uv pip install dm-control
@@ -66,7 +69,7 @@ torchvision = { index = "pytorch-cpu" }
 torchcodec = { index = "pytorch-cpu" }
 
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=84.1.0"]
 build-backend = "setuptools.build_meta"
 
 # ── Tool config ────────────────────────────────────────────────────────────────

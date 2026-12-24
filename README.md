@@ -34,22 +34,23 @@ In Notebook 14's MountainCar study, learned-model MPC reached the goal on 0 of 2
 
 ## Install and run
 
-Requires Python 3.11–3.13 and [uv](https://docs.astral.sh/uv/). Use an interpreter in that range; Python 3.10 reached end of life and cannot install patched Pillow 13. Historical experiment environments are not changed by this maintenance update.
+The active tutorial recommends Python 3.14.11 (the newest stable release compatible with the pinned PyTorch family) and [uv](https://docs.astral.sh/uv/). The dependency range is CPython 3.11.5–3.14; the minimum patch release allows the patched Soup Sieve dependency. Python 3.15 is not yet supported by the retained Torch-family wheels. Historical experiment environments remain pinned to their recorded revisions; do not use this updated tutorial lock to rerun a frozen protocol without a reviewed amendment.
 
 ```bash
+uv python install 3.14.11
 uv sync --locked
-uv pip install -r requirements-torch.txt  # CUDA 12.8; omit for CPU-only use
-uv run jupyter lab
+uv pip install -r requirements-torch.txt  # optional CUDA 12.8 on Linux/WSL
+uv run --no-sync jupyter lab
 ```
 
-The lock uses CPU PyTorch wheels by default. On a CUDA 12.8 system, install the matching wheels after `uv sync --locked`. Open `notebooks/01_intuition.ipynb` first. Notebook 11 needs optional text-embedding dependencies. Select the extra before installing or replacing PyTorch:
+The lock uses CPU PyTorch wheels by default. For the complete CUDA 12.8 override, use Linux or WSL: the pinned torchcodec CUDA wheel is not distributed for native Windows. Install the matching CUDA wheels after `uv sync --locked`. For native Windows, use the CPU wheel setup; the 3.14 lock was checked against its Windows x64 wheel plan, but actual target-device verification is still pending. Open `notebooks/01_intuition.ipynb` first. Notebook 11 needs optional text-embedding dependencies. Select the extra before installing or replacing PyTorch:
 
 ```bash
 uv sync --locked --extra vljepa
-uv pip install -r requirements-torch.txt  # optional CUDA 12.8 override
+uv pip install -r requirements-torch.txt  # optional CUDA 12.8 override (Linux/WSL)
 ```
 
-For CPU-only setup, use the locked CPU wheels and omit the CUDA install command. `uv sync --locked` restores those CPU wheels; on a GPU host, reapply the CUDA override after each sync.
+For CPU-only setup, use the locked CPU wheels and omit the CUDA install command. `uv sync --locked` restores those CPU wheels; on a GPU host, reapply the CUDA override after each sync; launch through `uv run --no-sync` to avoid an automatic CPU-wheel resync.
 
 This project uses `uv` for Python environments and installs. If the system drive is low on space, set `UV_CACHE_DIR`, `UV_PROJECT_ENVIRONMENT`, and `JEPA_ASSETS_DIR` to folders on E: or D: before setup. Set `HF_HUB_CACHE`, `HF_ASSETS_CACHE`, and `TORCH_HOME` too if model downloads must stay on that drive. In WSL, for example:
 
@@ -66,6 +67,8 @@ uv pip install --python "$UV_PROJECT_ENVIRONMENT/bin/python" -r requirements-tor
 ```
 
 Replace `/mnt/e` with `/mnt/d` to use D:. For Windows PowerShell commands and path checks, see the [external-storage quickstart](specs/024-external-asset-storage/quickstart.md). The quickstart does not move existing files. Check the [coverage map](docs/CURRICULUM_COVERAGE.md) before a lesson that downloads assets.
+
+Keep Jupyter local and only open trusted inputs and checkpoints; the current maintenance review records remaining upstream advisories and validation limits in the [runtime security convergence report](specs/033-active-runtime-security-maintenance/converge.md).
 
 Some optional lessons download data or model weights. Notebook 09 uses an approximately 1.66 GB checkpoint, Notebook 11 uses about 300 MB of first-run assets, and Notebook 13 uses about 800 MB of dataset files. Check the [coverage map](docs/CURRICULUM_COVERAGE.md) before starting a lesson.
 

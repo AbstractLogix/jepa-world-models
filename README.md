@@ -43,7 +43,9 @@ uv pip install -r requirements-torch.txt  # optional CUDA 12.8 on Linux/WSL
 uv run --no-sync jupyter lab
 ```
 
-The lock uses CPU PyTorch wheels by default. For the complete CUDA 12.8 override, use Linux or WSL: the pinned torchcodec CUDA wheel is not distributed for native Windows. Install the matching CUDA wheels after `uv sync --locked`. For native Windows, use the CPU wheel setup; the 3.14 lock was checked against its Windows x64 wheel plan, but actual target-device verification is still pending. Open `notebooks/01_intuition.ipynb` first. Notebook 11 needs optional text-embedding dependencies. Select the extra before installing or replacing PyTorch:
+See the [active runtime validation guide](docs/ACTIVE_RUNTIME_VALIDATION.md) for CPU checks, verified Linux/WSL CUDA setup (including shared FFmpeg and NPP libraries), and the boundary between runtime smoke tests and frozen research environments.
+
+The lock uses CPU PyTorch wheels by default. For the complete CUDA 12.8 override, use Linux or WSL: the pinned torchcodec CUDA wheel is not distributed for native Windows. Install the matching CUDA wheels after `uv sync --locked`. For native Windows, use the CPU wheel setup; target-device CPU tests and a real kernel passed on the December 24 candidate, as documented in the guide. Open `notebooks/01_intuition.ipynb` first. Notebook 11 needs optional text-embedding dependencies. Select the extra before installing or replacing PyTorch:
 
 ```bash
 uv sync --locked --extra vljepa

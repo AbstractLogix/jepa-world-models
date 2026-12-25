@@ -1,0 +1,46 @@
+name: Active tutorial CPU checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tutorial-cpu-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.14.11"]
+    env:
+      CUDA_VISIBLE_DEVICES: ""
+      MPLBACKEND: Agg
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - uses: astral-sh/setup-uv@caf0cab7a618c569241d31dcd442f54681755d39
+        with:
+          version: "0.13.17"
+          enable-cache: true
+      - name: Install locked CPU tutorial
+        run: |
+          uv python install "${{ matrix.python }}"
+          uv lock --check
+          uv sync --locked --python "${{ matrix.python }}" --extra dev
+      - name: Unit and evidence tests
+        run: uv run --no-sync python -m unittest discover -s tests -q
+      - name: Bounded real-kernel notebook smoke
+        if: matrix.python == '3.14.11'
+        run: uv run --no-sync python scripts/smoke_notebooks.py
+      - name: Verify retained files and lock are unchanged
+        run: git diff --exit-code -- notebooks docs/evidence docs/reproductions uv.lock
